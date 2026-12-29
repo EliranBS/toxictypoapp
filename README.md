@@ -45,6 +45,15 @@ Open the application in a browser at:
 http://localhost:8080/
 ```
 
+### How the container starts
+
+The [entrypoint](entrypoint.sh) uses `exec` to replace the shell with Java.
+With the default [Dockerfile](Dockerfile) entrypoint, the JVM runs as PID 1
+and receives container stop signals directly. Arguments after the image
+name reach the application after `-jar /app/toxictypoapp.jar`. For example,
+appending `--server.port=8081` changes the application port, so publish
+`-p 8080:8081` to keep the same browser URL.
+
 ## Run E2E tests locally with Python 2.7 Docker
 
 Start the app first, then run the E2E test script from a Python 2.7 container:
